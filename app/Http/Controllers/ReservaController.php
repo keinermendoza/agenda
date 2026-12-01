@@ -27,8 +27,8 @@ class ReservaController extends Controller
         $data = Carbon::createFromFormat('!Y-m', $mesTexto);
 
         // Margem de uma semana
-        $começo = $data->copy()->startOfMonth()->subWeek();
-        $fim   = $data->copy()->endOfMonth()->addWeek();
+        $começo = $data->copy()->startOfMonth()->subDays(3);
+        $fim   = $data->copy()->endOfMonth()->addDays(3);
 
         // obtendo reservas
         $reservas = Reserva::where('começo', '>=', $começo)->where('fim', '<=', $fim)->get();

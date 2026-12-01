@@ -108,6 +108,7 @@ const calendarOptions = computed(() => ({
     datesSet: onDatesSet,
     dateClick: handleDataClick,
     eventClick: handleReservaClick,
+    fixedWeekCount: false,
     headerToolbar: {
     left: 'prev,next today',
     center: 'title',
