@@ -2,6 +2,7 @@
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
+use Database\Seeders\TestSeeder;
 
 /*
 |--------------------------------------------------------------------------
@@ -15,7 +16,8 @@ use Tests\TestCase;
 */
 
 pest()->extend(TestCase::class)
- // ->use(RefreshDatabase::class)
+    ->use(RefreshDatabase::class)
+    ->beforeEach(fn () => $this->seed(TestSeeder::class))
     ->in('Feature');
 
 /*
