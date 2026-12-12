@@ -77,19 +77,19 @@ function onDatesSet(info) {
 const coresPorStatus = {
   1: {
     tag: 'pendente',
-    color:'#3b82f6'
+    color:'#ADBBBC'
   },
   2: {
     tag: 'confirmado',
-    color: '#22c55e'
+    color: '#C64728'
   },
   3: {
     tag:'arte pronta',
-    color: '#f59e0b',
+    color: '#E5797B',
   },
   4: {
     tag: 'retiró decoração',
-    color: '#ef4444',
+    color: '#20292A',
   }
 }
 
@@ -164,7 +164,7 @@ const calendarOptions = computed(() => ({
                 >
                     <div class="flex items-start justify-between gap-3">
                         <div>
-                            <h3 class="font-medium">
+                            <h3 class="">
                                 {{ reserva.title }}
                             </h3>
 
