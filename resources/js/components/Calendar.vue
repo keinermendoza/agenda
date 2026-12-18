@@ -103,6 +103,7 @@ const reservasComEstilos = computed(() =>
 )
 
 const calendarOptions = computed(() => ({
+    className: 'MeuCalendario',
     plugins: [themePlugin, dayGridPlugin, interactionPlugin],
     initialView: 'dayGridMonth',
     locale: 'pt-br',
@@ -114,6 +115,7 @@ const calendarOptions = computed(() => ({
     initialDate: inicioMesRenderizadoDataObj.value,
     height: 'auto',
     contentHeight: 'auto',
+    eventMinHeight:50,
     headerToolbar: {
     left: 'prev,next today',
     center: 'title',
@@ -197,3 +199,9 @@ const calendarOptions = computed(() => ({
     </DialogContent>
 </Dialog>
 </template>
+
+<style>
+.MeuCalendario [role="cell"] [role="button"] > * {
+    font-size: 0.875rem !important;
+}
+</style>
