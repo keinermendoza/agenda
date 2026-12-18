@@ -34,7 +34,11 @@ class ReservaController extends Controller
         $reservas = Reserva::where('começo', '>=', $começo)->where('fim', '<=', $fim)->get();
 
         // KPI's
-        $ingressos = $reservas->sum('valor_pago');
+        $ingressos = Reserva::whereBetween('começo', [
+            $data->copy()->startOfMonth(),
+            $data->copy()->endOfMonth()
+        ])
+        ->sum('valor_pago');
 
         return Inertia::render('Dashboard', [
             'reservas' => ReservaCalendarResource::collection($reservas)->resolve(),
