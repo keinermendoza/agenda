@@ -31,7 +31,7 @@ class ReservaController extends Controller
         $fim   = $data->copy()->endOfMonth();
 
         // obtendo reservas
-        $reservas = Reserva::where('começo', '>=', $começo)->where('fim', '<=', $fim)->get();
+        $reservas = Reserva::where('começo', '>=', $começo)->where('começo', '<=', $fim)->get();
 
         // KPI's
         $ingressos = Reserva::whereBetween('começo', [
