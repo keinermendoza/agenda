@@ -26,20 +26,15 @@ class ReservaController extends Controller
         // data formatada
         $data = Carbon::createFromFormat('!Y-m', $mesTexto);
 
-        // Margem de uma semana
-        $começo = $data->copy()->startOfMonth()->subDays(3);
-        $fim   = $data->copy()->endOfMonth()->addDays(3);
+        // Começo e fim do mês
+        $começo = $data->copy()->startOfMonth();
+        $fim   = $data->copy()->endOfMonth();
 
         // obtendo reservas
         $reservas = Reserva::where('começo', '>=', $começo)->where('fim', '<=', $fim)->get();
 
-        // para melhorar o usso de KPI's mostro o
-        // valor dos ingressos apenas das reservas que começaram no mês
-        $ingressos = Reserva::whereBetween('começo', [
-            $data->copy()->startOfMonth(),
-            $data->copy()->endOfMonth()
-        ])
-        ->sum('valor_pago');
+        // KPI's
+        $ingressos = $reservas->sum('valor_pago');
 
         return Inertia::render('Dashboard', [
             'reservas' => ReservaCalendarResource::collection($reservas)->resolve(),

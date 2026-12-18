@@ -35,7 +35,7 @@ const props = defineProps<{
             <ReservaStats :ingressos="props.ingressos" />
         </div>
         <div>
-            <Calendar :reservas="props.reservas" />
+            <Calendar v-bind="props" />
         </div>
         <div
             class="relative min-h-[100vh] flex-1 rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border"

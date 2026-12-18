@@ -28,8 +28,11 @@ import { ReservaCalendar } from '@/types/business'
 const props = defineProps<{
     reservas: ReservaCalendar[],
     mesTexto?: string
+    ingresos?: number
 }>()
 
+// hardcodando timezone para manter a data certa
+const inicioMesRenderizadoDataObj =  ref(new Date(`${props.mesTexto}-01: 00:00:00 GMT-0400`))
 
 const modalVisible = ref(false)
 const dataSelecionada = ref('')
@@ -55,23 +58,22 @@ const reservasDoDia = computed(() => {
 })
 
 function onDatesSet(info) {
-  // currentStart = primer día del mes mostrado (no el de la semana previa)
-  const d = info.view.currentStart
-  const mesRenderizado = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
+    const inicioCalendario = info.view.currentStart
+    const mesRenderizadoTexto = `${inicioCalendario.getFullYear()}-${String(inicioCalendario.getMonth() + 1).padStart(2, '0')}`
 
-  // Si el mes visible ya es el que tenemos del servidor, no pedir nada
-  if (mesRenderizado === props.mesTexto) return
+    // Se o mês rederizado corresponder a data dos dados trazidos do server, não fazer nada
+    if (mesRenderizadoTexto === props.mesTexto) return
 
-  router.get(
-    index(),
-    { 'mesTexto' : mesRenderizado },
-    {
-      only: ['reservas', 'mesTexto', 'ingressos'],
-      preserveState: true,
-      preserveScroll: true,
-      replace: true,
-    },
-  )
+    // solicitar dados novamente
+      router.get(
+        index(),
+        { 'mesTexto' : mesRenderizadoTexto },
+        {
+            preserveState: true,
+            preserveScroll: true,
+            replace: true,
+        },
+    )
 }
 
 const coresPorStatus = {
@@ -109,6 +111,7 @@ const calendarOptions = computed(() => ({
     dateClick: handleDataClick,
     eventClick: handleReservaClick,
     fixedWeekCount: false,
+    initialDate: inicioMesRenderizadoDataObj.value,
     height: 'auto',
     contentHeight: 'auto',
     headerToolbar: {
