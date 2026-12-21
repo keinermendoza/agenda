@@ -135,7 +135,7 @@ class ReservaController extends Controller
         ]);
 
         $reserva->update($validated);
-        return to_route('reservas.show',['reserva' => $reserva])
+        return to_route('reservas.index',['reserva' => $reserva])
             ->with('success', 'Reserva atualizada com sucesso.');
     }
 
