@@ -148,4 +148,20 @@ class ReservaController extends Controller
         return to_route('reservas.index')
             ->with('success', 'Reserva desmarcada com sucesso.');
     }
+
+    /**
+     * Marca o status da reserva como paga e atualiza o valor_pago no valor do preço da reserva
+     */
+
+     public function paga_e_retirada(Reserva $reserva)
+     {
+        # atualiza valor_pago recebido
+        $reserva->valor_pago = $reserva->preço;
+
+        # atualiza status da reserva
+        $reserva->marcarComoRetirada();
+        $reserva->save();
+        return to_route('reservas.index')
+            ->with('success', 'Reserva marcada como paga e retirada.');
+     }
 }

@@ -53,6 +53,12 @@ class Reserva extends Model
         );
     }
 
+    public function marcarComoRetirada()
+    {
+        $id_status_retirado = ReservaStatus::where('tipo', 'retiró decoração')->value('id');
+        $this->reserva_status_id = $id_status_retirado;
+    }
+
     public function status()
     {
         return $this->belongsTo(ReservaStatus::class, "reserva_status_id");

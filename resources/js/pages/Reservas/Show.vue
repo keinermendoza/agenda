@@ -15,6 +15,7 @@ import { Separator } from '@/components/ui/separator'
 import { Reserva } from '@/types/business'
 import { dataCurta, dataLonga } from '@/lib/utils'
 import ReservaDeleteButton from '@/components/ReservaDeleteButton.vue'
+import ReservaMarcarPagoButton from '@/components/ReservaMarcarPagoButton.vue'
 
 defineOptions({
     layout: {
@@ -75,6 +76,8 @@ const { reserva } = defineProps<{
                         Editar reserva
                     </Link>
                 </Button>
+
+                <ReservaMarcarPagoButton :reserva-id="reserva.id"/>
             </div>
         </div>
 

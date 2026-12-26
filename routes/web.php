@@ -8,6 +8,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::prefix('internal')->group(function () {
         Route::get('', fn () => redirect()->route('reservas.index'))->name('dashboard');
         Route::resource('reservas', ReservaController::class);
+        Route::patch('reservas/{reserva}/paga-e-retirada', [ReservaController::class, 'paga_e_retirada'])->name('reservas.paga-e-retirada');
+
     });
 });
 
