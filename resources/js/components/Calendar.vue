@@ -19,7 +19,7 @@ import {
     DialogTitle,
     DialogDescription,
 } from '@/components/ui/dialog'
-
+import StatusTag from './StatusTag.vue'
 import { Button } from '@/components/ui/button'
 import { Plus } from '@lucide/vue'
 
@@ -78,21 +78,31 @@ function onDatesSet(info) {
 
 const coresPorStatus = {
   1: {
-    tag: 'pendente',
+    texto: 'pendente',
     color:'#ADBBBC'
   },
   2: {
-    tag: 'confirmado',
+    texto: 'confirmado',
     color: '#C64728'
   },
   3: {
-    tag:'arte pronta',
+    texto:'arte pronta',
     color: '#E5797B',
   },
   4: {
-    tag: 'retiró decoração',
+    texto: 'retiró decoração',
     color: '#20292A',
   }
+}
+
+const fragilTemporalAcharStatusPorId = (statusId:number) => {
+    if (!(statusId in coresPorStatus)) {
+        return {
+            color: '#d6ff79',
+            tag: 'status não determinado'
+        }
+    }
+    return coresPorStatus[statusId];
 }
 
 const reservasComEstilos = computed(() =>
@@ -132,11 +142,9 @@ const calendarOptions = computed(() => ({
 
 
     <ul class="mt-4 space-y-2">
-        <li class="w-fit flex items-center gap-2" v-for="status in coresPorStatus">
-            <div class="size-4 rounded-full" :style="{ backgroundColor: status.color }"></div>
-            <span class="h-full text-sm text-black/70">{{ status.tag }}</span>
-        </li>
+        <StatusTag v-for="status in coresPorStatus"   :color="status.color" :texto="status.texto" />
     </ul>
+
 
     <Dialog v-model:open="modalVisible">
     <DialogContent>
@@ -168,7 +176,6 @@ const calendarOptions = computed(() => ({
                         transition-colors hover:bg-accent"
                 >
                     <div class="flex items-start justify-between gap-3">
-                        <div>
                             <h3 class="">
                                 {{ reserva.title }}
                             </h3>
@@ -178,11 +185,8 @@ const calendarOptions = computed(() => ({
                             <p class="mt-1 text-sm text-muted-foreground">
                                 <span>Cliente: </span>{{ reserva.cliente }}
                             </p> -->
-                        </div>
 
-                        <span class="shrink-0 text-sm text-muted-foreground">
-                            {{ hora(reserva.start) }}
-                        </span>
+                        <StatusTag v-bind="fragilTemporalAcharStatusPorId(reserva.status_id)" />
                     </div>
                 </Link>
             </li>
